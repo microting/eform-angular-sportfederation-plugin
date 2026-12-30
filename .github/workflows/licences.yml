@@ -1,0 +1,15 @@
+name: Licences
+
+on:
+  pull_request:
+  push:
+    branches: [ master, main, stable ]
+
+jobs:
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+      timeout-minutes: 5
+    - name: Check our licence files
+      run: python3 .github/scripts/check_license.py
